@@ -1,0 +1,36 @@
+What is the purpose of using advanced DAX functions in Power BI?
+Advanced DAX functions help perform complex calculations, time intelligence analysis, and dynamic reporting based on business requirements.
+How can you create a date table using DAX in Power BI?
+A date table can be created using the CALENDAR or CALENDARAUTO function.
+DateTable = CALENDAR(DATE(2024,1,1), DATE(2025,12,31))
+Explain the difference between CALCULATE and CALCULATETABLE functions in DAX.
+CALCULATE returns a single value after modifying filter context, while CALCULATETABLE returns an entire table after applying filters.
+What is the significance of row context and filter context in DAX calculations?
+Row context evaluates calculations row by row, whereas filter context determines which data is included in a calculation based on filters and slicers.
+Write a DAX expression to calculate year-to-date (YTD) sales for a given date in Power BI.
+YTD Sales =
+TOTALYTD(
+    SUM(Sales[SalesAmount]),
+    'Date'[Date]
+)
+How does the use of row-level security impact DAX calculations in Power BI?
+Row-level security restricts data visibility, and DAX calculations are performed only on the data that the user is authorized to view.
+Explain the concept of context transition in DAX and its implications on calculations.
+Context transition occurs when row context is converted into filter context, typically through the CALCULATE function, allowing row-based calculations to interact with filters.
+Write a DAX expression to calculate the average sales per customer considering only the top 10 customers by sales amount.
+Average Sales Top 10 Customers =
+AVERAGEX(
+    TOPN(
+        10,
+        VALUES(Customer[CustomerID]),
+        CALCULATE(SUM(Sales[SalesAmount])),
+        DESC
+    ),
+    CALCULATE(SUM(Sales[SalesAmount]))
+)
+When is it appropriate to use iterators like SUMX and CALCULATETABLE in DAX calculations?
+Iterators should be used when calculations need to be performed row by row before aggregation or when working with virtual tables.
+How can you optimize DAX calculations to improve performance in large Power BI datasets?
+Use star schema design, minimize calculated columns, optimize relationships, reduce unnecessary filters, and prefer measures over calculated columns where possible.
+Explain the concept of context transition in DAX and its implications on calculations.
+Context transition is the conversion of row context into filter context by functions such as CALCULATE, enabling more accurate and dynamic calculations across related tables.
